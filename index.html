@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULP — Real Fruit Shakes &amp; Cold-Pressed Clear Cans</title>
+  <meta name="description" content="PULP crafts layered fruit smoothies, thick cream shakes, and cold-pressed juices sealed inside crystal-clear pull-tab cans. 100% real fruit, zero shortcuts." />
+  <meta property="og:title" content="PULP — Real Fruit. Clear Can." />
+  <meta property="og:description" content="Playful cold-pressed juices and thick swirled cream shakes sealed in transparent cans." />
+  <link rel="icon" type="image/png" href="assets/logo-u.png" />
+
+  <!-- Curated Designer Fonts: Bricolage Grotesque + Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom subtle reactive cursor follower (desktop pointer only) -->
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Seamless Liquid Wave Page Transition Curtain -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-layer layer-sky"></div>
+    <div class="curtain-layer layer-lime"></div>
+    <div class="curtain-layer layer-coral">
+      <img src="assets/logo-u.png" alt="" class="curtain-mark" />
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Persistent Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="brand-lockup" data-route="home" aria-label="PULP Home">
+      <img src="assets/logo-u.png" alt="PULP mark" class="brand-icon" />
+      <span class="brand-word">PULP</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active" data-route="home">Home</a>
+      <a href="#menu" class="nav-link" data-route="menu">Menu</a>
+      <a href="#story" class="nav-link" data-route="story">Story</a>
+      <a href="#visit" class="nav-link" data-route="visit">Visit</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="bag-trigger" id="bagTrigger" aria-label="Open bag">
+        <span class="bag-trigger-text">Bag</span>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Navigation -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav">
+      <a href="#home" class="mobile-link" data-route="home">Home</a>
+      <a href="#menu" class="mobile-link" data-route="menu">Menu</a>
+      <a href="#story" class="mobile-link" data-route="story">Story</a>
+      <a href="#visit" class="mobile-link" data-route="visit">Visit</a>
+    </nav>
+    <div class="mobile-meta">
+      <p>418 Sunberry Ave, Clifton Block 4</p>
+      <p>hello@sip-pulp.example</p>
+    </div>
+    <img src="assets/fruit-strawberry-half.png" alt="" class="mobile-fruit mobile-fruit-1" />
+    <img src="assets/fruit-lime.png" alt="" class="mobile-fruit mobile-fruit-2" />
+  </div>
+
+  <!-- Main Multi-Page View Host -->
+  <main id="appRoot">
+    <!-- ==================== PAGE: HOME ==================== -->
+    <section class="page-view active" id="page-home" data-page="home">
+      <!-- HERO: Brand Wordmark + Real Floating Fruits + Natural Depth Blur -->
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="aura-blob aura-sky"></div>
+          <div class="aura-blob aura-coral"></div>
+          <div class="aura-blob aura-lime"></div>
+          <div class="hero-grain"></div>
+        </div>
+
+        <!-- Back Depth Layer (soft natural bokeh blur) -->
+        <div class="fruit-plane plane-back" aria-hidden="true">
+          <img src="assets/fruit-mango.png" alt="" class="float-fruit ff-back-1" data-depth="0.18" data-speed="0.06" data-rot="-16" />
+          <img src="assets/fruit-pomegranate.png" alt="" class="float-fruit ff-back-2" data-depth="0.14" data-speed="-0.05" data-rot="12" />
+          <img src="assets/fruit-mint.png" alt="" class="float-fruit ff-back-3" data-depth="0.22" data-speed="0.08" data-rot="28" />
+          <img src="assets/fruit-guava.png" alt="" class="float-fruit ff-back-4" data-depth="0.16" data-speed="-0.07" data-rot="-22" />
+        </div>
+
+        <!-- Hero Center Composition -->
+        <div class="hero-center">
+          <h1 class="sr-only">PULP — Real Fruit Shakes &amp; Cold-Pressed Clear Cans</h1>
+
+          <div class="hero-logo-wrap" id="heroLogoWrap">
+            <img src="assets/logo-pulp.png" alt="PULP" class="hero-logo-img" />
+          </div>
+
+          <div class="hero-can-wrap" id="heroCanWrap" data-cursor="Sip Me">
+            <img src="assets/can-berry-cream.png" alt="PULP Berry Cream layered smoothie can" class="hero-can-img" />
+            <div class="hero-can-shadow" aria-hidden="true"></div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="hero-tagline">Real fruit, thick swirls &amp; cold-pressed nectar.<br />Sealed fresh inside crystal-clear cans.</p>
+            <div class="hero-cta-row">
+              <a href="#menu" class="btn-magnetic btn-primary" data-route="menu">
+                <span>Explore Menu</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#story" class="btn-text-link" data-route="story">How we press it</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Midground Sharp Real Fruits -->
+        <div class="fruit-plane plane-mid" aria-hidden="true">
+          <img src="assets/fruit-strawberry-whole.png" alt="" class="float-fruit ff-mid-1" data-depth="0.45" data-speed="-0.14" data-rot="-14" />
+          <img src="assets/fruit-strawberry-half.png" alt="" class="float-fruit ff-mid-2" data-depth="0.52" data-speed="0.16" data-rot="18" />
+          <img src="assets/fruit-raspberry.png" alt="" class="float-fruit ff-mid-3" data-depth="0.38" data-speed="-0.11" data-rot="10" />
+          <img src="assets/fruit-blueberries.png" alt="" class="float-fruit ff-mid-4" data-depth="0.48" data-speed="0.13" data-rot="-8" />
+          <img src="assets/fruit-lime.png" alt="" class="float-fruit ff-mid-5" data-depth="0.42" data-speed="-0.18" data-rot="22" />
+          <img src="assets/fruit-blackberry.png" alt="" class="float-fruit ff-mid-6" data-depth="0.36" data-speed="0.11" data-rot="-12" />
+        </div>
+
+        <!-- Foreground Optical-Blur Real Fruits (cinematic depth-of-field!) -->
+        <div class="fruit-plane plane-fore" aria-hidden="true">
+          <img src="assets/fruit-strawberry-tilt.png" alt="" class="float-fruit ff-fore-1" data-depth="0.85" data-speed="-0.28" data-rot="24" />
+          <img src="assets/fruit-raspberry.png" alt="" class="float-fruit ff-fore-2" data-depth="0.92" data-speed="0.32" data-rot="-28" />
+          <img src="assets/fruit-strawberry-dew.png" alt="" class="float-fruit ff-fore-3" data-depth="0.78" data-speed="-0.24" data-rot="-18" />
+          <img src="assets/fruit-mint.png" alt="" class="float-fruit ff-fore-4" data-depth="0.70" data-speed="0.22" data-rot="-35" />
+        </div>
+
+        <button type="button" class="scroll-cue" id="scrollCue" aria-label="Scroll to flavors">
+          <span>Scroll</span>
+          <span class="scroll-line"></span>
+        </button>
+      </div>
+
+      <!-- Kinetic Marquee Ribbon -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>100% Real Fruit</span><em>•</em>
+          <span>Clear Pull-Tab Cans</span><em>•</em>
+          <span>Cold Pressed Daily</span><em>•</em>
+          <span>Thick Swirl Shakes</span><em>•</em>
+          <span>Zero Concentrate</span><em>•</em>
+          <span>100% Real Fruit</span><em>•</em>
+          <span>Clear Pull-Tab Cans</span><em>•</em>
+          <span>Cold Pressed Daily</span><em>•</em>
+          <span>Thick Swirl Shakes</span><em>•</em>
+          <span>Zero Concentrate</span><em>•</em>
+        </div>
+      </div>
+
+      <!-- Interactive Floating Flavor Stage (NO Generic Cards!) -->
+      <section class="flavor-stage" id="flavorStage" aria-label="Interactive Flavor Showcase">
+        <div class="stage-ghost-word" id="stageGhostWord" aria-hidden="true">BERRY</div>
+
+        <div class="stage-top-bar">
+          <div>
+            <p class="eyebrow">Signature Lineup</p>
+            <h2 class="section-heading">Pick a pour.<br /><em>Watch it float.</em></h2>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="circle-btn" id="stagePrev" aria-label="Previous flavor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="stage-counter" id="stageCounter">01 / 09</span>
+            <button type="button" class="circle-btn" id="stageNext" aria-label="Next flavor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-arena">
+          <!-- Left: Editorial Flavor Readout -->
+          <div class="stage-info" id="stageInfo">
+            <span class="stage-cat" id="stageCat">Signature Layer</span>
+            <h3 class="stage-title" id="stageTitle">Berry Cream Swirl</h3>
+            <p class="stage-desc" id="stageDesc">Crushed wild blackberries &amp; raspberries poured over silky Madagascar vanilla cloud milk.</p>
+            <div class="stage-specs">
+              <div class="spec-item"><span class="spec-val" id="stagePrice">$6.50</span><span class="spec-key">330ml Can</span></div>
+              <div class="spec-item"><span class="spec-val" id="stageFruitPct">68%</span><span class="spec-key">Real Fruit</span></div>
+              <div class="spec-item"><span class="spec-val" id="stageCal">210</span><span class="spec-key">Calories</span></div>
+            </div>
+            <div class="stage-btn-row">
+              <button type="button" class="btn-magnetic btn-ink" id="stageAddBtn">Add to Bag</button>
+              <button type="button" class="btn-outline-soft" id="stageDetailBtn">See Ingredients</button>
+            </div>
+          </div>
+
+          <!-- Center: Floating Active Can + Orbiting Real Fruits -->
+          <div class="stage-center" id="stageCenter" data-cursor="Inspect">
+            <div class="stage-orbit-fruits" id="stageOrbitFruits" aria-hidden="true"></div>
+            <div class="stage-can-halo" id="stageCanHalo" aria-hidden="true"></div>
+            <img src="assets/can-berry-cream.png" alt="Selected PULP can" class="stage-active-can" id="stageActiveCan" />
+            <div class="stage-can-floor" aria-hidden="true"></div>
+          </div>
+
+          <!-- Right: Interactive Flavor Selector List (no boxed cards!) -->
+          <div class="stage-selector" id="stageSelector" role="tablist" aria-label="Choose a flavor"></div>
+        </div>
+
+        <!-- Seamless Mini Floating Can Rail -->
+        <div class="stage-rail-wrap">
+          <div class="stage-rail" id="stageRail"></div>
+        </div>
+      </section>
+
+      <!-- Dual Series Showcase: Cold-Pressed vs Cream Shakes (open-canvas floating lineup) -->
+      <section class="series-showcase" id="seriesShowcase">
+        <div class="series-block reveal-up">
+          <div class="series-header">
+            <span class="series-index">01 — Cold-Pressed Series</span>
+            <h2 class="section-heading">Pure pulp, <em>nothing hidden.</em></h2>
+            <p class="series-sub">Pressed at dawn, swirled with real lime wheels and ruby pomegranate arils, sealed beneath a crisp silver pull-tab.</p>
+          </div>
+          <div class="floating-quartet quartet-juice" data-scroll-row>
+            <button type="button" class="float-can-item" data-drink-id="mango-tango" data-cursor="Open">
+              <img src="assets/can-mango.png" alt="Mango Tango juice can" />
+              <span class="fc-label">Mango Tango</span>
+              <span class="fc-price">$5.50</span>
+            </button>
+            <button type="button" class="float-can-item" data-drink-id="guava-blush" data-cursor="Open">
+              <img src="assets/can-guava.png" alt="Guava Blush juice can" />
+              <span class="fc-label">Guava Blush</span>
+              <span class="fc-price">$5.50</span>
+            </button>
+            <button type="button" class="float-can-item" data-drink-id="crisp-limeade" data-cursor="Open">
+              <img src="assets/can-limeade.png" alt="Crisp Limeade juice can" />
+              <span class="fc-label">Crisp Limeade</span>
+              <span class="fc-price">$4.90</span>
+            </button>
+            <button type="button" class="float-can-item" data-drink-id="pomegranate-ruby" data-cursor="Open">
+              <img src="assets/can-pomegranate.png" alt="Pomegranate Ruby juice can" />
+              <span class="fc-label">Pomegranate Ruby</span>
+              <span class="fc-price">$6.00</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="series-divider-fruit" aria-hidden="true">
+          <img src="assets/fruit-strawberry-half.png" alt="" class="parallax-accent acc-left" data-scroll-speed="-0.14" />
+          <img src="assets/fruit-blueberries.png" alt="" class="parallax-accent acc-right" data-scroll-speed="0.12" />
+        </div>
+
+        <div class="series-block reveal-up">
+          <div class="series-header series-header-right">
+            <span class="series-index">02 — Thick Cream Shakes</span>
+            <h2 class="section-heading">Velvet shakes, <em>hand-ribboned.</em></h2>
+            <p class="series-sub">Cold-whipped sweet cream marbled directly inside the can with dark cocoa fudge, berry jam, crushed cookies, or salted caramel.</p>
+          </div>
+          <div class="floating-quartet quartet-shake" data-scroll-row>
+            <button type="button" class="float-can-item" data-drink-id="cookies-cream" data-cursor="Open">
+              <img src="assets/can-cookies.png" alt="Cookies & Cream shake can" />
+              <span class="fc-label">Cookies &amp; Cream</span>
+              <span class="fc-price">$6.90</span>
+            </button>
+            <button type="button" class="float-can-item" data-drink-id="double-cocoa" data-cursor="Open">
+              <img src="assets/can-cocoa.png" alt="Double Cocoa shake can" />
+              <span class="fc-label">Double Cocoa</span>
+              <span class="fc-price">$6.90</span>
+            </button>
+            <button type="button" class="float-can-item" data-drink-id="strawberry-ribbon" data-cursor="Open">
+              <img src="assets/can-strawberry.png" alt="Strawberry Ribbon shake can" />
+              <span class="fc-label">Strawberry Ribbon</span>
+              <span class="fc-price">$6.90</span>
+            </button>
+            <button type="button" class="float-can-item" data-drink-id="salted-caramel" data-cursor="Open">
+              <img src="assets/can-caramel.png" alt="Salted Caramel shake can" />
+              <span class="fc-label">Salted Caramel</span>
+              <span class="fc-price">$7.20</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Craft Split Band -->
+      <section class="editorial-split">
+        <div class="split-media reveal-up">
+          <div class="split-photo-frame">
+            <img src="assets/lifestyle-bar.jpg" alt="Sunlit PULP bar counter with chilled strawberry cream can, ice cubes, and fresh fruit" class="split-photo" />
+          </div>
+          <img src="assets/fruit-lime.png" alt="" class="split-float-lime" aria-hidden="true" />
+        </div>
+        <div class="split-content reveal-up">
+          <img src="assets/logo-u.png" alt="" class="split-mark" />
+          <h2 class="section-heading">Why clear cans?<br /><em>Nothing to hide.</em></h2>
+          <p class="lead-text">Most bottles paint a pretty picture on the label so you never see what’s inside. We flip it — every swirl, seed, ribbon, and bright berry layer is the packaging.</p>
+          <ul class="craft-lines">
+            <li>
+              <span class="craft-num">01</span>
+              <div>
+                <strong>Pressed the same morning</strong>
+                <p>Whole mangoes, strawberries, guavas, and tart limes crushed fresh before 8 AM.</p>
+              </div>
+            </li>
+            <li>
+              <span class="craft-num">02</span>
+              <div>
+                <strong>Sealed under crisp aluminum</strong>
+                <p>A satisfying cold snap that locks in aroma, bright color, and zero oxidation.</p>
+              </div>
+            </li>
+            <li>
+              <span class="craft-num">03</span>
+              <div>
+                <strong>Designed to be refilled &amp; recycled</strong>
+                <p>100% recyclable clear PET cylinder paired with a lightweight pull-tab lid.</p>
+              </div>
+            </li>
+          </ul>
+          <a href="#story" class="btn-magnetic btn-primary" data-route="story">
+            <span>Read Our Story</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE: MENU ==================== -->
+    <section class="page-view" id="page-menu" data-page="menu">
+      <div class="subpage-hero menu-hero">
+        <img src="assets/fruit-strawberry-whole.png" alt="" class="sp-fruit sp-f1" aria-hidden="true" />
+        <img src="assets/fruit-raspberry.png" alt="" class="sp-fruit sp-f2" aria-hidden="true" />
+        <img src="assets/fruit-mint.png" alt="" class="sp-fruit sp-f3" aria-hidden="true" />
+        <div class="subpage-hero-inner">
+          <p class="eyebrow">Freshly Sealed Daily</p>
+          <h1 class="page-title">The <em>Menu</em></h1>
+          <p class="page-subtitle">Every drink is crafted to order in a crystal-clear 330ml can. Hover to preview, click to customize your pour.</p>
+        </div>
+      </div>
+
+      <div class="menu-toolbar">
+        <div class="filter-pills" id="menuFilters" role="tablist" aria-label="Filter menu">
+          <button type="button" class="filter-btn active" data-filter="all">All Pours <span>9</span></button>
+          <button type="button" class="filter-btn" data-filter="signature">Signature Layers <span>1</span></button>
+          <button type="button" class="filter-btn" data-filter="juice">Fresh Press <span>4</span></button>
+          <button type="button" class="filter-btn" data-filter="shake">Cream Shakes <span>4</span></button>
+        </div>
+        <div class="view-switch" role="group" aria-label="Menu layout">
+          <button type="button" class="view-btn active" data-view="index" id="viewIndexBtn">Editorial Index</button>
+          <button type="button" class="view-btn" data-view="gallery" id="viewGalleryBtn">Floating Gallery</button>
+        </div>
+      </div>
+
+      <!-- View A: Interactive Editorial Index (floating live can preview beside list!) -->
+      <div class="menu-index-layout" id="menuIndexLayout">
+        <div class="menu-list" id="menuList"></div>
+        <aside class="menu-sticky-stage" id="menuStickyStage" aria-live="polite">
+          <div class="sticky-backdrop" id="stickyBackdrop"></div>
+          <div class="sticky-orbit" id="stickyOrbit" aria-hidden="true"></div>
+          <img src="assets/can-berry-cream.png" alt="Hovered drink preview" class="sticky-can" id="stickyCan" />
+          <div class="sticky-caption">
+            <span class="sticky-cat" id="stickyCat">Signature Layer</span>
+            <h3 id="stickyTitle">Berry Cream Swirl</h3>
+            <p id="stickyNotes">Blackberry · Raspberry · Vanilla Cloud</p>
+            <div class="sticky-actions">
+              <button type="button" class="btn-magnetic btn-ink btn-sm" id="stickyAddBtn">Add — $6.50</button>
+              <button type="button" class="btn-outline-soft btn-sm" id="stickyInspectBtn">Details</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- View B: Borderless Open-Canvas Floating Gallery -->
+      <div class="menu-gallery-layout hidden" id="menuGalleryLayout"></div>
+
+      <!-- Build-a-Pack Playful Banner -->
+      <section class="pack-banner">
+        <div class="pack-inner">
+          <div>
+            <p class="eyebrow">Mix &amp; Chill</p>
+            <h2 class="section-heading">Build a <em>4-Pack Cooler</em></h2>
+            <p>Add any 4 cans to your bag and we’ll include a complimentary insulated ice sleeve and reusable coral straw.</p>
+          </div>
+          <button type="button" class="btn-magnetic btn-primary" id="quickPartyPackBtn">
+            <span>Add Sampler Pack ($23.50)</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE: STORY ==================== -->
+    <section class="page-view" id="page-story" data-page="story">
+      <div class="subpage-hero story-hero">
+        <img src="assets/fruit-mango.png" alt="" class="sp-fruit sp-f4" aria-hidden="true" />
+        <img src="assets/fruit-blackberry.png" alt="" class="sp-fruit sp-f5" aria-hidden="true" />
+        <img src="assets/fruit-guava.png" alt="" class="sp-fruit sp-f6" aria-hidden="true" />
+        <div class="subpage-hero-inner">
+          <img src="assets/logo-u.png" alt="PULP icon mark" class="story-hero-mark" />
+          <p class="eyebrow">Our Craft &amp; Identity</p>
+          <h1 class="page-title">Born from ripe fruit &amp; <em>honest glass.</em></h1>
+          <p class="page-subtitle">We started PULP with one playful obsession: making a grab-and-go drink that looks as juicy, vibrant, and alive as a fresh morning blend.</p>
+        </div>
+      </div>
+
+      <div class="story-manifesto reveal-up">
+        <p class="manifesto-quote">“When your ingredients are loud enough, you don’t need a label to shout for you. <em>Just pour it clear.</em>”</p>
+        <span class="manifesto-by">— The PULP Kitchen, Est. 2025</span>
+      </div>
+
+      <!-- Interactive Brand Swatch Playground -->
+      <section class="palette-section reveal-up">
+        <div class="palette-head">
+          <p class="eyebrow">Our Color World</p>
+          <h2 class="section-heading">Tap a swatch to <em>taste the mood.</em></h2>
+        </div>
+        <div class="swatch-strip" id="swatchStrip">
+          <button type="button" class="swatch-orb" style="--sw:#FF6E77" data-color="#FF6E77" data-tint="rgba(255,110,119,0.22)" data-name="Watermelon Coral">
+            <span class="sw-dot"></span>
+            <strong>Watermelon Coral</strong>
+            <span>#FF6E77</span>
+          </button>
+          <button type="button" class="swatch-orb" style="--sw:#A41C55" data-color="#A41C55" data-tint="rgba(164,28,85,0.18)" data-name="Deep Berry">
+            <span class="sw-dot"></span>
+            <strong>Deep Berry</strong>
+            <span>#A41C55</span>
+          </button>
+          <button type="button" class="swatch-orb" style="--sw:#C8EC42" data-color="#C8EC42" data-tint="rgba(200,236,66,0.28)" data-name="Sprout Lime">
+            <span class="sw-dot"></span>
+            <strong>Sprout Lime</strong>
+            <span>#C8EC42</span>
+          </button>
+          <button type="button" class="swatch-orb" style="--sw:#849B44" data-color="#849B44" data-tint="rgba(132,155,68,0.22)" data-name="Stem Olive">
+            <span class="sw-dot"></span>
+            <strong>Stem Olive</strong>
+            <span>#849B44</span>
+          </button>
+          <button type="button" class="swatch-orb" style="--sw:#D7F2FF" data-color="#D7F2FF" data-tint="rgba(215,242,255,0.65)" data-name="Chilled Sky">
+            <span class="sw-dot"></span>
+            <strong>Chilled Sky</strong>
+            <span>#D7F2FF</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Story Timeline (open hairline layout, zero nested cards) -->
+      <section class="story-chapters">
+        <article class="chapter-row reveal-up">
+          <span class="chapter-num">01</span>
+          <h3 class="chapter-title">Orchard First</h3>
+          <p class="chapter-body">Every crate of strawberries, Alphonso mangoes, pink guavas, and tart limes is tasted by hand before a single blender spins. If it isn’t sweet enough on its own, it doesn’t enter the kitchen.</p>
+          <img src="assets/fruit-strawberry-dew.png" alt="Fresh strawberry with dew droplets" class="chapter-fruit" />
+        </article>
+        <article class="chapter-row reveal-up">
+          <span class="chapter-num">02</span>
+          <h3 class="chapter-title">Swirled, Never Flattened</h3>
+          <p class="chapter-body">Our cream shakes aren’t premixed into beige mush. We paint dark cocoa fudge, tart strawberry jam, and salted caramel ribbons along the clear inner wall before chilling.</p>
+          <img src="assets/can-strawberry.png" alt="Strawberry Ribbon shake can" class="chapter-fruit chapter-can" />
+        </article>
+        <article class="chapter-row reveal-up">
+          <span class="chapter-num">03</span>
+          <h3 class="chapter-title">Cracked Cold at the Bar</h3>
+          <p class="chapter-body">Each clear cylinder is capped under a brushed aluminum pull-tab seam right inside our sky-blue neighborhood bar — keeping every bubble, seed, and chilled swirl crisp until your first sip.</p>
+          <img src="assets/fruit-pomegranate.png" alt="Ruby pomegranate seeds" class="chapter-fruit" />
+        </article>
+      </section>
+
+      <!-- Full-bleed Story Visual Break -->
+      <section class="story-wide-photo reveal-up">
+        <img src="assets/lifestyle-bar.jpg" alt="Inside the sunlit PULP flagship juice bar" />
+        <div class="story-wide-caption">
+          <p>Sunlit marble, sky-blue arches, and cans stacked deep on crystal ice.</p>
+          <a href="#visit" class="btn-magnetic btn-primary" data-route="visit">Visit the Bar</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE: VISIT ==================== -->
+    <section class="page-view" id="page-visit" data-page="visit">
+      <div class="subpage-hero visit-hero">
+        <img src="assets/fruit-lime.png" alt="" class="sp-fruit sp-f1" aria-hidden="true" />
+        <img src="assets/fruit-blueberries.png" alt="" class="sp-fruit sp-f2" aria-hidden="true" />
+        <div class="subpage-hero-inner">
+          <p class="eyebrow">Sample Locations &amp; Contact</p>
+          <h1 class="page-title">Drop by for a <em>cold snap.</em></h1>
+          <p class="page-subtitle">Sample store addresses and contact details for the PULP brand preview. Come say hi, grab a 4-pack, or book a chilled bar pop-up.</p>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <!-- Locations Switcher + Details -->
+        <div class="visit-locations reveal-up">
+          <div class="loc-tabs" role="tablist" aria-label="Choose bar location">
+            <button type="button" class="loc-tab active" data-loc="clifton">Clifton Flagship</button>
+            <button type="button" class="loc-tab" data-loc="gulberg">Gulberg Kiosk</button>
+            <button type="button" class="loc-tab" data-loc="f6">Islamabad Bar</button>
+          </div>
+
+          <div class="loc-detail" id="locDetail">
+            <span class="loc-badge">Open Now · Sample Location</span>
+            <h2 id="locName">PULP Flagship Bar — Clifton</h2>
+            <p class="loc-address" id="locAddress">418 Sunberry Avenue, Block 4, Clifton<br />Karachi 75600, Pakistan</p>
+            <dl class="loc-meta">
+              <div><dt>Hours</dt><dd id="locHours">Mon – Sun · 8:00 AM – 11:00 PM</dd></div>
+              <div><dt>Phone</dt><dd id="locPhone">+92 (300) 555-0194</dd></div>
+              <div><dt>Email</dt><dd id="locEmail">hello@sip-pulp.example</dd></div>
+              <div><dt>Social</dt><dd id="locSocial">@sippulp.bar</dd></div>
+            </dl>
+          </div>
+
+          <!-- Stylized Custom Vector Neighborhood Map (matching brand palette) -->
+          <div class="stylized-map" aria-label="Illustrated location map">
+            <svg viewBox="0 0 560 280" class="map-svg" role="img" aria-label="PULP neighborhood street illustration">
+              <rect width="560" height="280" rx="28" fill="#D7F2FF" />
+              <!-- Soft park shapes -->
+              <ellipse cx="110" cy="215" rx="95" ry="52" fill="#DCECA8" />
+              <ellipse cx="470" cy="68" rx="84" ry="44" fill="#DCECA8" />
+              <circle cx="448" cy="218" r="46" fill="#C9E9FA" />
+              <!-- Roads -->
+              <path d="M-10 130 C 140 120, 260 170, 570 112" stroke="#FFF9F4" stroke-width="26" fill="none" stroke-linecap="round"/>
+              <path d="M180 -10 C 200 100, 150 200, 240 295" stroke="#FFF9F4" stroke-width="22" fill="none" stroke-linecap="round"/>
+              <path d="M350 -10 L 385 290" stroke="#FFF9F4" stroke-width="14" fill="none" />
+              <path d="M-10 56 L 570 42" stroke="#FFF9F4" stroke-width="10" fill="none" />
+              <!-- Street Labels -->
+              <text x="58" y="133" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#5A4549" opacity="0.72">SUNBERRY AVE</text>
+              <text x="208" y="72" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#5A4549" opacity="0.6" transform="rotate(80 208 72)">ORCHARD WAY</text>
+              <!-- Animated Pin -->
+              <g id="mapPin" transform="translate(278, 134)">
+                <circle r="28" fill="#FF6E77" opacity="0.22">
+                  <animate attributeName="r" values="18;34;18" dur="2.6s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.35;0.05;0.35" dur="2.6s" repeatCount="indefinite" />
+                </circle>
+                <circle r="13" fill="#FF6E77" />
+                <circle r="5" fill="#FFF9F4" />
+                <rect x="-46" y="-44" width="92" height="24" rx="12" fill="#2A121D" />
+                <text id="mapPinLabel" x="0" y="-28" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="11" font-weight="700" fill="#FFF9F4">PULP Clifton</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Clean Open-Canvas Contact / Event Form -->
+        <div class="visit-form-wrap reveal-up">
+          <p class="eyebrow">Catering · Wholesale · Hellos</p>
+          <h2 class="section-heading">Send us a <em>squeeze.</em></h2>
+          <p class="form-intro">Planning a brand launch, rooftop brunch, or want PULP stocked in your café? Drop a note — this is a sample interactive form.</p>
+
+          <form id="contactForm" class="pulp-form" novalidate>
+            <div class="field">
+              <label for="fName">Your Name</label>
+              <input id="fName" name="name" type="text" placeholder="e.g. Ayesha Khan" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="fEmail">Email Address</label>
+                <input id="fEmail" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label for="fTopic">Topic</label>
+                <select id="fTopic" name="topic">
+                  <option value="pop-up">Event / Pop-Up Bar</option>
+                  <option value="wholesale">Stockist / Wholesale</option>
+                  <option value="flavor">Suggest a Flavor</option>
+                  <option value="hello">Just Saying Hi</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fMessage">Message</label>
+              <textarea id="fMessage" name="message" rows="4" placeholder="Tell us about your event, estimated cans, or favorite fruit..." required></textarea>
+            </div>
+            <button type="submit" class="btn-magnetic btn-primary">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>
+            </button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GLOBAL FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo-pulp.png" alt="PULP" class="footer-logo" />
+        <p>Freshly pressed fruit, thick whipped swirls, crystal-clear pull-tab cans. Sample brand showcase site.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#home" data-route="home">Home</a>
+        <a href="#menu" data-route="menu">Full Menu</a>
+        <a href="#story" data-route="story">Our Story</a>
+        <a href="#visit" data-route="visit">Visit &amp; Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit (Sample)</h4>
+        <p>418 Sunberry Ave, Clifton Block 4<br />Karachi 75600, Pakistan</p>
+        <p>+92 (300) 555-0194</p>
+        <p>hello@sip-pulp.example</p>
+      </div>
+      <div class="footer-col">
+        <h4>Hours &amp; Social</h4>
+        <p>Open Daily<br />8:00 AM – 11:00 PM</p>
+        <div class="footer-socials">
+          <a href="#visit" data-route="visit">Instagram</a>
+          <a href="#visit" data-route="visit">TikTok</a>
+          <a href="#visit" data-route="visit">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 PULP Bar — Sample Brand Website. All locations &amp; contacts are fictional placeholders.</span>
+      <button type="button" class="back-top" id="backTop">Back to top ↑</button>
+    </div>
+  </footer>
+
+  <!-- ==================== DRINK DETAIL / RECIPE DRAWER ==================== -->
+  <div class="overlay-scrim" id="detailScrim" aria-hidden="true"></div>
+  <aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="ddTitle" aria-hidden="true">
+    <button type="button" class="drawer-close" id="detailClose" aria-label="Close details">×</button>
+    <div class="dd-visual" id="ddVisual">
+      <div class="dd-orbit" id="ddOrbit" aria-hidden="true"></div>
+      <img src="assets/can-berry-cream.png" alt="" class="dd-can" id="ddCan" />
+    </div>
+    <div class="dd-body">
+      <span class="stage-cat" id="ddCat">Signature Layer</span>
+      <h2 id="ddTitle">Berry Cream Swirl</h2>
+      <p class="dd-desc" id="ddDesc"></p>
+
+      <div class="dd-ingredients">
+        <h4>Inside This Can</h4>
+        <ul id="ddIngredients"></ul>
+      </div>
+
+      <div class="dd-addons">
+        <h4>Optional Boosts</h4>
+        <div class="addon-list" id="ddAddons">
+          <label class="addon-item">
+            <input type="checkbox" value="Extra Fruit Pulp" data-price="0.80" />
+            <span>Extra Real Fruit Pulp</span>
+            <em>+$0.80</em>
+          </label>
+          <label class="addon-item">
+            <input type="checkbox" value="Vanilla Cloud Foam" data-price="1.00" />
+            <span>Vanilla Cloud Foam Cap</span>
+            <em>+$1.00</em>
+          </label>
+          <label class="addon-item">
+            <input type="checkbox" value="Chilled Ice Sleeve" data-price="0.50" />
+            <span>Chilled Ice Sleeve</span>
+            <em>+$0.50</em>
+          </label>
+        </div>
+      </div>
+
+      <div class="dd-nutrition" id="ddNutrition"></div>
+
+      <div class="dd-footer">
+        <div class="qty-picker">
+          <button type="button" id="ddQtyMinus" aria-label="Decrease quantity">−</button>
+          <span id="ddQtyVal">1</span>
+          <button type="button" id="ddQtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="btn-magnetic btn-ink dd-add" id="ddAddBtn">Add to Bag — $6.50</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== SHOPPING BAG DRAWER ==================== -->
+  <div class="overlay-scrim" id="bagScrim" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagHeading" aria-hidden="true">
+    <div class="bag-head">
+      <h2 id="bagHeading">Your Cooler <span id="bagHeadCount">(0)</span></h2>
+      <button type="button" class="drawer-close" id="bagClose" aria-label="Close bag">×</button>
+    </div>
+    <div class="bag-perk" id="bagPerk">
+      <p id="bagPerkText">Add <strong>4 cans</strong> for a free insulated ice sleeve &amp; coral straw.</p>
+      <div class="perk-bar"><span id="bagPerkFill"></span></div>
+    </div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-foot">
+      <div class="bag-total-row">
+        <span>Subtotal</span>
+        <strong id="bagSubtotal">$0.00</strong>
+      </div>
+      <button type="button" class="btn-magnetic btn-primary bag-checkout" id="bagCheckoutBtn">Complete Sample Order</button>
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
