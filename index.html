@@ -9,10 +9,10 @@
   <meta property="og:description" content="Playful cold-pressed juices and thick swirled cream shakes sealed in transparent cans." />
   <link rel="icon" type="image/png" href="assets/logo-u.png" />
 
-  <!-- Curated Designer Fonts: Bricolage Grotesque + Fraunces + Plus Jakarta Sans -->
+  <!-- Minimal Designer Fonts: Bricolage Grotesque + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -38,8 +38,7 @@
   <!-- Floating Persistent Header -->
   <header class="site-header" id="siteHeader">
     <a href="#home" class="brand-lockup" data-route="home" aria-label="PULP Home">
-      <img src="assets/logo-u.png" alt="PULP mark" class="brand-icon" />
-      <span class="brand-word">PULP</span>
+      <img src="assets/logo-u.png" alt="PULP" class="brand-icon" />
     </a>
 
     <nav class="main-nav" aria-label="Primary navigation">
@@ -81,7 +80,7 @@
   <main id="appRoot">
     <!-- ==================== PAGE: HOME ==================== -->
     <section class="page-view active" id="page-home" data-page="home">
-      <!-- HERO: Brand Wordmark + Real Floating Fruits + Natural Depth Blur -->
+      <!-- HERO: Centered Interactive PULP Wordmark + Calm Curated Floating Fruits -->
       <div class="hero-stage" id="heroStage">
         <div class="hero-atmosphere" aria-hidden="true">
           <div class="aura-blob aura-sky"></div>
@@ -90,55 +89,44 @@
           <div class="hero-grain"></div>
         </div>
 
-        <!-- Back Depth Layer (soft natural bokeh blur) -->
+        <!-- Minimal Curated Real Fruits (5 balanced pieces — airy, sculptural, zero clutter) -->
         <div class="fruit-plane plane-back" aria-hidden="true">
-          <img src="assets/fruit-mango.png" alt="" class="float-fruit ff-back-1" data-depth="0.18" data-speed="0.06" data-rot="-16" />
-          <img src="assets/fruit-pomegranate.png" alt="" class="float-fruit ff-back-2" data-depth="0.14" data-speed="-0.05" data-rot="12" />
-          <img src="assets/fruit-mint.png" alt="" class="float-fruit ff-back-3" data-depth="0.22" data-speed="0.08" data-rot="28" />
-          <img src="assets/fruit-guava.png" alt="" class="float-fruit ff-back-4" data-depth="0.16" data-speed="-0.07" data-rot="-22" />
+          <img src="assets/fruit-mint.png" alt="" class="float-fruit ff-back-mint" data-depth="0.22" data-speed="0.08" data-rot="20" />
+          <img src="assets/fruit-raspberry.png" alt="" class="float-fruit ff-back-rasp" data-depth="0.18" data-speed="-0.06" data-rot="-16" />
         </div>
 
-        <!-- Hero Center Composition -->
+        <!-- Centered Hero Composition (NO product can — pure brand focus) -->
         <div class="hero-center">
           <h1 class="sr-only">PULP — Real Fruit Shakes &amp; Cold-Pressed Clear Cans</h1>
 
-          <div class="hero-logo-wrap" id="heroLogoWrap">
-            <img src="assets/logo-pulp.png" alt="PULP" class="hero-logo-img" />
-          </div>
-
-          <div class="hero-can-wrap" id="heroCanWrap" data-cursor="Sip Me">
-            <img src="assets/can-berry-cream.png" alt="PULP Berry Cream layered smoothie can" class="hero-can-img" />
-            <div class="hero-can-shadow" aria-hidden="true"></div>
+          <div class="hero-logo-wrap" id="heroLogoWrap" role="button" tabindex="0" aria-label="Tap PULP logo to bounce letters" data-cursor="Tap!">
+            <div class="pulp-interactive-logo" id="pulpInteractiveLogo">
+              <img src="assets/logo-p1.png" alt="P" class="logo-letter ll-1" draggable="false" />
+              <img src="assets/logo-u-letter.png" alt="U" class="logo-letter ll-2" draggable="false" />
+              <img src="assets/logo-l.png" alt="L" class="logo-letter ll-3" draggable="false" />
+              <img src="assets/logo-p2.png" alt="P" class="logo-letter ll-4" draggable="false" />
+            </div>
           </div>
 
           <div class="hero-copy">
-            <p class="hero-tagline">Real fruit, thick swirls &amp; cold-pressed nectar.<br />Sealed fresh inside crystal-clear cans.</p>
+            <p class="hero-tagline">Real fruit, thick swirls &amp; cold-pressed nectar — sealed in clear cans.</p>
             <div class="hero-cta-row">
               <a href="#menu" class="btn-magnetic btn-primary" data-route="menu">
                 <span>Explore Menu</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
-              <a href="#story" class="btn-text-link" data-route="story">How we press it</a>
+              <a href="#story" class="btn-text-link" data-route="story">Our Story</a>
             </div>
           </div>
         </div>
 
-        <!-- Midground Sharp Real Fruits -->
         <div class="fruit-plane plane-mid" aria-hidden="true">
-          <img src="assets/fruit-strawberry-whole.png" alt="" class="float-fruit ff-mid-1" data-depth="0.45" data-speed="-0.14" data-rot="-14" />
-          <img src="assets/fruit-strawberry-half.png" alt="" class="float-fruit ff-mid-2" data-depth="0.52" data-speed="0.16" data-rot="18" />
-          <img src="assets/fruit-raspberry.png" alt="" class="float-fruit ff-mid-3" data-depth="0.38" data-speed="-0.11" data-rot="10" />
-          <img src="assets/fruit-blueberries.png" alt="" class="float-fruit ff-mid-4" data-depth="0.48" data-speed="0.13" data-rot="-8" />
-          <img src="assets/fruit-lime.png" alt="" class="float-fruit ff-mid-5" data-depth="0.42" data-speed="-0.18" data-rot="22" />
-          <img src="assets/fruit-blackberry.png" alt="" class="float-fruit ff-mid-6" data-depth="0.36" data-speed="0.11" data-rot="-12" />
+          <img src="assets/fruit-strawberry-whole.png" alt="" class="float-fruit ff-mid-straw" data-depth="0.46" data-speed="-0.14" data-rot="-14" />
+          <img src="assets/fruit-blueberries.png" alt="" class="float-fruit ff-mid-blue" data-depth="0.42" data-speed="0.14" data-rot="8" />
         </div>
 
-        <!-- Foreground Optical-Blur Real Fruits (cinematic depth-of-field!) -->
         <div class="fruit-plane plane-fore" aria-hidden="true">
-          <img src="assets/fruit-strawberry-tilt.png" alt="" class="float-fruit ff-fore-1" data-depth="0.85" data-speed="-0.28" data-rot="24" />
-          <img src="assets/fruit-raspberry.png" alt="" class="float-fruit ff-fore-2" data-depth="0.92" data-speed="0.32" data-rot="-28" />
-          <img src="assets/fruit-strawberry-dew.png" alt="" class="float-fruit ff-fore-3" data-depth="0.78" data-speed="-0.24" data-rot="-18" />
-          <img src="assets/fruit-mint.png" alt="" class="float-fruit ff-fore-4" data-depth="0.70" data-speed="0.22" data-rot="-35" />
+          <img src="assets/fruit-strawberry-half.png" alt="" class="float-fruit ff-fore-half" data-depth="0.72" data-speed="-0.22" data-rot="18" />
         </div>
 
         <button type="button" class="scroll-cue" id="scrollCue" aria-label="Scroll to flavors">
@@ -163,9 +151,8 @@
         </div>
       </div>
 
-      <!-- Interactive Floating Flavor Stage (NO Generic Cards!) -->
+      <!-- Interactive Floating Flavor Stage (NO Generic Cards, NO Ghost Text!) -->
       <section class="flavor-stage" id="flavorStage" aria-label="Interactive Flavor Showcase">
-        <div class="stage-ghost-word" id="stageGhostWord" aria-hidden="true">BERRY</div>
 
         <div class="stage-top-bar">
           <div>

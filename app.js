@@ -199,10 +199,51 @@
   /* ---------------- Smooth RAF Physics Loop (Real Floating Fruits!) ---------------- */
   const heroFruits = $$('.float-fruit');
   const heroLogoWrap = $('#heroLogoWrap');
-  const heroCanWrap = $('#heroCanWrap');
+  const logoLetters = $$('.logo-letter');
   const parallaxAccents = $$('.parallax-accent');
+  const scrollQuartets = $$('.floating-quartet');
+  const subpageFruits = $$('.sp-fruit');
   let scrollY = window.scrollY;
   let smoothScrollY = scrollY;
+
+  /* ---------------- Playful Bouncy Tap Animation on Hero PULP Logo ---------------- */
+  const letterTilts = ['-4deg', '3.5deg', '-3deg', '4deg'];
+  const bounceLetter = (el, delay = 0, tilt = '-3deg') => {
+    if (!el || prefersReduced) return;
+    setTimeout(() => {
+      el.style.setProperty('--b-tilt', tilt);
+      el.classList.remove('is-bouncing');
+      void el.offsetWidth;
+      el.classList.add('is-bouncing');
+    }, delay);
+  };
+  const bounceAllLetters = () => {
+    logoLetters.forEach((el, i) => bounceLetter(el, i * 75, letterTilts[i % letterTilts.length]));
+  };
+  if (heroLogoWrap) {
+    heroLogoWrap.addEventListener('click', (e) => {
+      const r = heroLogoWrap.getBoundingClientRect();
+      const relX = (e.clientX - r.left) / Math.max(1, r.width);
+      // Playful wave starting from tapped letter!
+      if (e.clientX > 0) {
+        const hitIdx = Math.max(0, Math.min(3, Math.floor(relX * 4)));
+        logoLetters.forEach((el, i) => {
+          const dist = Math.abs(i - hitIdx);
+          bounceLetter(el, dist * 70, letterTilts[i % letterTilts.length]);
+        });
+      } else {
+        bounceAllLetters();
+      }
+    });
+    heroLogoWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        bounceAllLetters();
+      }
+    });
+    // One joyful welcome bounce after entrance
+    setTimeout(bounceAllLetters, 950);
+  }
 
   window.addEventListener('scroll', () => {
     scrollY = window.scrollY;
@@ -228,25 +269,22 @@
     }
 
     if (currentRoute === 'home' && !prefersReduced) {
-      // Hero floating fruits with 3 optical depth planes + gentle organic drift
+      // Minimal floating fruits with calm optical depth + smooth mouse/scroll drift
       heroFruits.forEach((el, idx) => {
         const depth = parseFloat(el.dataset.depth || '0.35');
         const speed = parseFloat(el.dataset.speed || '0.1');
         const baseRot = parseFloat(el.dataset.rot || '0');
-        const px = smoothMX * depth * 46;
-        const py = smoothMY * depth * 32;
-        const sy = smoothScrollY * speed * 1.15;
-        const bobY = Math.sin(time * (0.9 + (idx % 4) * 0.18) + idx * 1.3) * (8 + depth * 10);
-        const bobX = Math.cos(time * 0.65 + idx * 0.9) * (4 + depth * 5);
-        const rot = baseRot + Math.sin(time * 0.55 + idx) * 6 + smoothMX * depth * 7;
+        const px = smoothMX * depth * 36;
+        const py = smoothMY * depth * 26;
+        const sy = smoothScrollY * speed * 1.1;
+        const bobY = Math.sin(time * (0.85 + (idx % 3) * 0.16) + idx * 1.4) * (7 + depth * 8);
+        const bobX = Math.cos(time * 0.6 + idx * 0.9) * (3 + depth * 4);
+        const rot = baseRot + Math.sin(time * 0.5 + idx) * 5 + smoothMX * depth * 5;
         el.style.transform = `translate3d(${px + bobX}px, ${py + sy + bobY}px, 0) rotate(${rot}deg)`;
       });
 
       if (heroLogoWrap) {
-        heroLogoWrap.style.transform = `translate3d(${smoothMX * -12}px, ${smoothMY * -8 + smoothScrollY * 0.18}px, 0)`;
-      }
-      if (heroCanWrap) {
-        heroCanWrap.style.transform = `translate3d(${smoothMX * 22}px, ${smoothMY * 14 - smoothScrollY * 0.12}px, 0) rotate(${smoothMX * 4}deg)`;
+        heroLogoWrap.style.transform = `translate3d(${smoothMX * -8}px, ${smoothMY * -6 + smoothScrollY * 0.16}px, 0)`;
       }
 
       parallaxAccents.forEach((el) => {
@@ -254,6 +292,25 @@
         const rect = el.getBoundingClientRect();
         const offset = (rect.top - window.innerHeight * 0.5) * sp;
         el.style.transform = `translate3d(0, ${offset}px, 0) rotate(${offset * 0.08}deg)`;
+      });
+
+      // Playful staggered scroll drift across Cold-Pressed & Cream Shake quartets
+      scrollQuartets.forEach((row) => {
+        const rect = row.getBoundingClientRect();
+        const progress = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.5 - window.innerHeight * 0.5) / window.innerHeight));
+        row.querySelectorAll('.float-can-item').forEach((can, idx) => {
+          const dir = idx % 2 === 0 ? 1 : -1;
+          const y = progress * dir * (18 + idx * 4);
+          const r = progress * dir * 1.8;
+          can.style.transform = `translate3d(0, ${y}px, 0) rotate(${r}deg)`;
+        });
+      });
+    } else if (!prefersReduced) {
+      // Gentle playful drift on subpage floating fruits
+      subpageFruits.forEach((el, idx) => {
+        const sy = smoothScrollY * (idx % 2 === 0 ? -0.1 : 0.08);
+        const bob = Math.sin(time * 0.9 + idx * 1.2) * 6;
+        el.style.transform = `translate3d(0, ${sy + bob}px, 0) rotate(${(idx % 2 === 0 ? -12 : 14) + Math.sin(time * 0.5 + idx) * 4}deg)`;
       });
     }
 
@@ -268,9 +325,6 @@
   $('#backTop')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-
-  // Hero can click opens Berry Cream detail
-  $('#heroCanWrap')?.addEventListener('click', () => openDetailDrawer('berry-cream'));
 
   /* ---------------- Reveal Observer ---------------- */
   const io = new IntersectionObserver((entries) => {
@@ -288,7 +342,6 @@
 
   /* ---------------- HOME: Interactive Floating Flavor Stage ---------------- */
   const flavorStage = $('#flavorStage');
-  const stageGhostWord = $('#stageGhostWord');
   const stageInfo = $('#stageInfo');
   const stageCat = $('#stageCat');
   const stageTitle = $('#stageTitle');
@@ -339,12 +392,10 @@
     flavorStage.style.setProperty('--stage-accent', d.accent);
     flavorStage.style.setProperty('--stage-ink', d.textOnTint);
 
-    stageGhostWord.classList.add('switching');
     stageInfo.classList.add('switching');
     stageActiveCan.classList.add('switching');
 
     setTimeout(() => {
-      stageGhostWord.textContent = d.shortWord;
       stageCat.textContent = d.categoryLabel;
       stageTitle.textContent = d.name;
       stageDesc.textContent = d.description;
@@ -356,7 +407,6 @@
       stageActiveCan.alt = `${d.name} transparent PULP can`;
       renderOrbitFruits(stageOrbitFruits, d.fruits);
 
-      stageGhostWord.classList.remove('switching');
       stageInfo.classList.remove('switching');
       stageActiveCan.classList.remove('switching');
     }, 210);
@@ -515,13 +565,36 @@
     openBagDrawer();
   });
 
-  /* ---------------- STORY PAGE: Interactive Palette Playground ---------------- */
+  /* ---------------- STORY PAGE: Live Full-Site Mood Switcher ---------------- */
+  const MOOD_THEMES = {
+    'Watermelon Coral': { bg: '#FFF0F1', heroTop: '#FFD2D6', aura: 'rgba(255,110,119,0.28)' },
+    'Deep Berry':       { bg: '#F7EBF0', heroTop: '#EBC8D6', aura: 'rgba(164,28,85,0.24)' },
+    'Sprout Lime':      { bg: '#F5FAE5', heroTop: '#E2F3A8', aura: 'rgba(200,236,66,0.34)' },
+    'Stem Olive':       { bg: '#F1F4EA', heroTop: '#DCE4C7', aura: 'rgba(132,155,68,0.28)' },
+    'Chilled Sky':      { bg: '#EEF8FF', heroTop: '#CBEBFF', aura: 'rgba(130,204,242,0.34)' }
+  };
+
   $$('.swatch-orb').forEach((orb) => {
     orb.addEventListener('click', () => {
-      $$('.swatch-orb').forEach((o) => o.classList.remove('active'));
-      orb.classList.add('active');
-      document.documentElement.style.setProperty('--aura-override', orb.dataset.tint);
-      showToast(`Mood tinted to ${orb.dataset.name}`);
+      const wasActive = orb.classList.contains('active');
+      $$('.swatch-orb').forEach((o) => o.classList.remove('active', 'pop'));
+
+      if (wasActive) {
+        // Re-tapping active swatch resets cleanly back to default palette
+        document.documentElement.style.setProperty('--mood-bg', '#FFF9F4');
+        document.documentElement.style.setProperty('--mood-hero-top', '#DDF3FF');
+        document.documentElement.style.setProperty('--aura-override', 'rgba(255,110,119,0.2)');
+        showToast('Mood reset to classic PULP');
+        return;
+      }
+
+      const name = orb.dataset.name;
+      const theme = MOOD_THEMES[name] || MOOD_THEMES['Chilled Sky'];
+      orb.classList.add('active', 'pop');
+      document.documentElement.style.setProperty('--mood-bg', theme.bg);
+      document.documentElement.style.setProperty('--mood-hero-top', theme.heroTop);
+      document.documentElement.style.setProperty('--aura-override', theme.aura);
+      showToast(`Mood tinted to ${name}`);
     });
   });
 
